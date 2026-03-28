@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Estudiantes</title>
+  <style>
+    .aprobado {
+      color: green;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>Lista de Estudiantes</h1>
+
+  <table border="1">
+    <tr>
+      <th>Nombre</th>
+      <th>Nota</th>
+    </tr>
+
+    {{#each students}}
+    <tr>
+      <td>{{this.name}}</td>
+      <td>
+        {{#if this.aprobado}}
+          <span class="aprobado">{{this.grade}}</span>
+        {{else}}
+          {{this.grade}}
+        {{/if}}
+      </td>
+    </tr>
+    {{/each}}
+
+  </table>
+
+  <a href="/">Volver al inicio</a>
+</body>
+</html>
